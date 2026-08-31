@@ -1,0 +1,22 @@
+[project]
+name = "pdf-comments-to-tex"
+version = "0.1.0"
+description = "Map reviewer comments in an annotated PDF back to the LaTeX line that produced them, without SyncTeX."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = ["pypdf>=4.0"]
+keywords = ["pdf", "annotations", "latex", "tex", "review", "comments", "proofreading"]
+
+[project.scripts]
+pdf-comments-to-tex = "pdf_comments_to_tex.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["pdf_comments_to_tex"]

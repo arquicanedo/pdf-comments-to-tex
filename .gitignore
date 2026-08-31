@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+tests/fixtures/*.aux
+tests/fixtures/*.log
+tests/fixtures/*.out
+tests/fixtures/paper/*.aux
+tests/fixtures/paper/*.log
+tests/fixtures/paper/*.out

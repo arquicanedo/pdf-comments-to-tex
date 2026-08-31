@@ -1,0 +1,30 @@
+[
+  {
+    "phrase": "deliberately plain",
+    "note": "a phrase wrapped in styling markup",
+    "file": "sections/method.tex",
+    "line": 3,
+    "page": 1
+  },
+  {
+    "phrase": "debounce threshold was varied",
+    "note": "the second occurrence, not the first",
+    "file": "sections/results.tex",
+    "line": 3,
+    "page": 1
+  },
+  {
+    "phrase": "final claim is stated plainly",
+    "note": "unique anywhere in the project",
+    "file": "sections/results.tex",
+    "line": 7,
+    "page": 1
+  },
+  {
+    "phrase": "sample size",
+    "note": "the line around this one spans inline math",
+    "file": "sections/method.tex",
+    "line": 6,
+    "page": 1
+  }
+]
