@@ -104,6 +104,11 @@ def _layout(path: str) -> tuple[dict[int, list[Box]], dict[int, list[Box]]]:
         err = e.stderr.decode('utf-8', 'replace').strip()
         raise PopplerMissing(f'pdftotext failed on {path}: {err}') from e
 
+    # pdftotext copies a glyph's text mapping into the XML unescaped, and some math fonts map glyphs to
+    # control characters (newtxmath's extensible delimiters come out as U+0001-U+0003), which XML 1.0
+    # forbids, so the parse fails on the whole document. Drop them: they carry no words to match.
+    xml = re.sub(rb'[\x00-\x08\x0b\x0c\x0e-\x1f]', b'', xml)
+
     words: dict[int, list[Box]] = {}
     lines: dict[int, list[Box]] = {}
     for i, page in enumerate(ET.fromstring(xml).iter(XH + 'page'), 1):

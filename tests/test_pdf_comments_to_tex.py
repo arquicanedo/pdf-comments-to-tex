@@ -21,7 +21,7 @@ import pytest
 
 from pdf_comments_to_tex import locate, read_annotations, reduce_plain
 from pdf_comments_to_tex.locate import MIN_PARTIAL_FRACTION, MIN_PARTIAL_RUN
-from pdf_comments_to_tex.pdfside import Box, _contexts, _window
+from pdf_comments_to_tex.pdfside import Box, _contexts, _layout, _window
 from pdf_comments_to_tex.selfcheck import self_check
 from pdf_comments_to_tex.texsource import TexSource, find_root, find_roots, strip_latex
 
@@ -49,6 +49,24 @@ def test_origin_survives_a_ligature_expanding_to_two_letters():
     assert text == 'afib'
     # both halves of the ligature must point at the single input character
     assert origin == [0, 1, 1, 2]
+
+
+# ── reading the PDF ──────────────────────────────────────────────────────────
+
+def test_control_characters_from_math_fonts_do_not_break_the_page(monkeypatch):
+    # Some math fonts map glyphs to control characters, and pdftotext copies them
+    # into its XML, where they are illegal. One used to sink the whole document.
+    page = (b'<html xmlns="http://www.w3.org/1999/xhtml"><page><line xMin="0" yMin="0" xMax="9" yMax="9">'
+            b'<word xMin="0" yMin="0" xMax="4" yMax="9">before</word>'
+            b'<word xMin="4" yMin="0" xMax="5" yMax="9">\x00\x01\x0b\x1f</word>'
+            b'<word xMin="5" yMin="0" xMax="9" yMax="9">caf\xc3\xa9</word>'
+            b'</line></page></html>')
+    monkeypatch.setattr('pdf_comments_to_tex.pdfside.shutil.which', lambda _: 'pdftotext')
+    monkeypatch.setattr('pdf_comments_to_tex.pdfside.subprocess.run',
+                        lambda *a, **k: subprocess.CompletedProcess(a, 0, stdout=page))
+    words, lines = _layout('any.pdf')
+    assert [w.text for w in words[1]] == ['before', '', 'café']
+    assert lines[1][0][:2] == (0, 3)
 
 
 # ── reading the LaTeX ────────────────────────────────────────────────────────
